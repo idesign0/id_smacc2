@@ -20,7 +20,12 @@
 
 #include <nav2z_client/common.hpp>
 
+// tf2 renamed its headers to .hpp and dropped the .h shims after Kilted.
+#if __has_include(<tf2/utils.hpp>)
+#include <tf2/utils.hpp>
+#else
 #include <tf2/utils.h>
+#endif
 #include <rclcpp/rclcpp.hpp>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
 

@@ -22,12 +22,22 @@
 #include <nav2z_planners_common/common.hpp>
 
 #include <angles/angles.h>
+// tf2 renamed its headers to .hpp and dropped the .h shims after Kilted.
+#if __has_include(<tf2/transform_datatypes.hpp>)
+#include <tf2/transform_datatypes.hpp>
+#else
 #include <tf2/transform_datatypes.h>
+#endif
 #include <nav2z_planners_common/nav2z_client_tools.hpp>
 #include <nav_msgs/msg/path.hpp>
 #include <visualization_msgs/msg/marker_array.hpp>
 
+// tf2 renamed its headers to .hpp and dropped the .h shims after Kilted.
+#if __has_include(<tf2/utils.hpp>)
+#include <tf2/utils.hpp>
+#else
 #include <tf2/utils.h>
+#endif
 #include <boost/assign.hpp>
 #include <boost/range/adaptor/reversed.hpp>
 #include <boost/range/algorithm/copy.hpp>

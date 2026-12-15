@@ -18,8 +18,18 @@
  *
  ******************************************************************************************************************/
 
+// tf2 renamed its headers to .hpp and dropped the .h shims after Kilted.
+#if __has_include(<tf2/impl/utils.hpp>)
+#include <tf2/impl/utils.hpp>
+#else
 #include <tf2/impl/utils.h>
+#endif
+// tf2 renamed its headers to .hpp and dropped the .h shims after Kilted.
+#if __has_include(<tf2/utils.hpp>)
+#include <tf2/utils.hpp>
+#else
 #include <tf2/utils.h>
+#endif
 #include <move_group_interface_client/common.hpp>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
 

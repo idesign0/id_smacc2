@@ -19,7 +19,12 @@
  ******************************************************************************************************************/
 
 #include <angles/angles.h>
+// tf2 renamed its headers to .hpp and dropped the .h shims after Kilted.
+#if __has_include(<tf2/transform_datatypes.hpp>)
+#include <tf2/transform_datatypes.hpp>
+#else
 #include <tf2/transform_datatypes.h>
+#endif
 
 #include <boost/assign.hpp>
 #include <boost/range/adaptor/reversed.hpp>

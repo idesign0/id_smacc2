@@ -19,7 +19,12 @@
  *****************************************************************************************************************/
 #pragma once
 
+// tf2 renamed its headers to .hpp and dropped the .h shims after Kilted.
+#if __has_include(<tf2/transform_datatypes.hpp>)
+#include <tf2/transform_datatypes.hpp>
+#else
 #include <tf2/transform_datatypes.h>
+#endif
 #include "cb_move_end_effector_trajectory.hpp"
 
 namespace cl_move_group_interface

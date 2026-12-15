@@ -19,7 +19,12 @@
  ******************************************************************************************************************/
 #pragma once
 
+// tf2 renamed its headers to .hpp and dropped the .h shims after Kilted.
+#if __has_include(<tf2/utils.hpp>)
+#include <tf2/utils.hpp>
+#else
 #include <tf2/utils.h>
+#endif
 #include <tf2_ros/buffer.h>
 #include <geometry_msgs/msg/pose_stamped.hpp>
 #include <nav2z_client/components/odom_tracker/odom_tracker.hpp>

@@ -22,11 +22,21 @@
 #include <eigen3/Eigen/Eigen>
 
 //#include <dynamic_reconfigure/server.h>
+// tf2 renamed its headers to .hpp and dropped the .h shims after Kilted.
+#if __has_include(<tf2/transform_datatypes.hpp>)
+#include <tf2/transform_datatypes.hpp>
+#else
 #include <tf2/transform_datatypes.h>
+#endif
 #include <nav2z_planners_common/common.hpp>
 #include <visualization_msgs/msg/marker_array.hpp>
 
+// tf2 renamed its headers to .hpp and dropped the .h shims after Kilted.
+#if __has_include(<tf2/utils.hpp>)
+#include <tf2/utils.hpp>
+#else
 #include <tf2/utils.h>
+#endif
 #include <nav2_core/controller.hpp>
 
 typedef double meter;
