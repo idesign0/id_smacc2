@@ -27,7 +27,11 @@ add_library(${PROJECT_NAME}
   src/${PROJECT_NAME}/cb_timer_countdown_loop.cpp
   src/${PROJECT_NAME}/cb_timer_countdown_once.cpp
 )
-target_link_libraries(${PROJECT_NAME} SHARED ${Boost_LIBRARIES} smacc2)
+# ${smacc2_LIBRARIES} rather than the bare name: smacc2 exports through
+# ament_cmake_export_libraries, which resolves it to an absolute path, while "smacc2" alone
+# reaches the linker as -lsmacc2 and is only found where the install lib directory happens to
+# be searched ("ld: library 'smacc2' not found").
+target_link_libraries(${PROJECT_NAME} ${Boost_LIBRARIES} ${smacc2_LIBRARIES})
 target_include_directories(${PROJECT_NAME} PUBLIC ${smacc2_INCLUDE_DIRS})
 target_link_libraries(${PROJECT_NAME} ${smacc2_LIBRARIES})
 
