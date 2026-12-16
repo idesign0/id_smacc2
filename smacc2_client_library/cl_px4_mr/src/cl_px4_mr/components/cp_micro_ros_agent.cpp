@@ -17,12 +17,34 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <signal.h>
+#ifdef __APPLE__
+// <sys/prctl.h> is Linux-only; the one call below sets the thread name, which Darwin does
+// through pthread_setname_np.
+#include <pthread.h>
+#else
 #include <sys/prctl.h>
+#endif
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
 #include <chrono>
+
+#ifdef __APPLE__
+// close_range(2) is a Linux 5.9 syscall with no macOS equivalent. Closing the range by hand is
+// the same operation -- the idiom everyone used before it existed -- bounded by the descriptor
+// table size rather than ~0U. Errors are ignored exactly as close_range's are here: the point is
+// that the child inherits nothing.
+inline int close_range(unsigned int first, unsigned int last, int /*flags*/)
+{
+  const long open_max = ::sysconf(_SC_OPEN_MAX);
+  const unsigned int ceiling =
+    open_max > 0 ? static_cast<unsigned int>(open_max - 1) : 1023U;
+  if (last > ceiling) last = ceiling;
+  for (unsigned int fd = first; fd <= last; ++fd) ::close(static_cast<int>(fd));
+  return 0;
+}
+#endif
 #include <system_error>
 #include <thread>
 
@@ -54,7 +76,11 @@ bool waitForGroupExit(pid_t group, bool & leaderReaped, std::chrono::millisecond
 {
   const int lifeFd = lifePipe[0];
   for (const int sig : {SIGINT, SIGTERM, SIGHUP, SIGQUIT}) signal(sig, SIG_IGN);
+#ifdef __APPLE__
+  pthread_setname_np("cp_agent_watch");
+#else
   prctl(PR_SET_NAME, "cp_agent_watch");
+#endif
   if (lifeFd > 0) close_range(0, lifeFd - 1, 0);
   close_range(lifeFd + 1, ~0U, 0);
 
